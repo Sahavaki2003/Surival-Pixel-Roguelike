@@ -9,8 +9,7 @@ public class NavMeshEnemy : MonoBehaviour
     [SerializeField]private Transform Target;
     [SerializeField]private NavMeshAgent agent;
     [SerializeField]private float actionDistance = 2f;
-    [SerializeField] private Animator animator;
-
+    [SerializeField] private EnemyAnimation enemyAnimation;
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -41,11 +40,11 @@ public class NavMeshEnemy : MonoBehaviour
         {
             agent.updatePosition = false;
             agent.SetDestination(transform.position);
-            animator.SetBool("IsRunning", false);
+            enemyAnimation.SetRunning(false);
         }
         else if(distance > actionDistance)
         {
-            animator.SetBool("IsRunning", true);
+            enemyAnimation.SetRunning(true);
             agent.updatePosition = true;
             agent.SetDestination(Target.position);
         }

@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4485786361011489792}
   - component: {fileID: 8649772374829746915}
   - component: {fileID: 8177404248052395589}
+  - component: {fileID: 5323291597372480729}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -106,6 +107,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5323291597372480729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299718285892378257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c83c59efb3ddf94cb462c62d665dcc1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  animator: {fileID: 8177404248052395589}
 --- !u!1 &2564008013784766843
 GameObject:
   m_ObjectHideFlags: 0
@@ -282,6 +296,7 @@ MonoBehaviour:
   FirePoint: {fileID: 5114660251581233525}
   Target: {fileID: 0}
   actionDistance: 5
+  enemyAnimation: {fileID: 5323291597372480729}
 --- !u!114 &8806223545280897133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -297,7 +312,7 @@ MonoBehaviour:
   Target: {fileID: 0}
   agent: {fileID: 8904395674136405517}
   actionDistance: 5
-  animator: {fileID: 8177404248052395589}
+  enemyAnimation: {fileID: 5323291597372480729}
 --- !u!70 &7313760308767904536
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

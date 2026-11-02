@@ -12,6 +12,7 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
     [SerializeField] private GameObject FirePoint;
     [SerializeField] private Transform Target;
     [SerializeField] private float actionDistance = 2f;
+    [SerializeField] private EnemyAnimation enemyAnimation;
     public static event Action EnemyDie;
     private bool isAttacking;
     private bool isDead;
@@ -113,6 +114,7 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
     {
         EnemyDie?.Invoke();
         Debug.Log("enemy đã chết");
+        enemyAnimation.Die();
         if (isDead)return;
 
         isDead = true;
@@ -127,6 +129,6 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
             waveMember.ReportDeath();
         }
 
-        Destroy(gameObject);
+        Destroy(gameObject,1f);
     }
 }

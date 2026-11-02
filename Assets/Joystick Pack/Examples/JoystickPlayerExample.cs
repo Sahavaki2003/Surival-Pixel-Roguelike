@@ -7,8 +7,7 @@ public class JoystickPlayerExample : MonoBehaviour
 
     [Header("Character Visual")]
     [SerializeField] private Transform characterVisual;
-    [SerializeField] private Animator animator;
-    private static readonly int IsRunningHash = Animator.StringToHash("IsRunning");
+    [SerializeField] private PlayerAnimation playerAnimation;
 
     private void Update()
     {
@@ -18,7 +17,7 @@ public class JoystickPlayerExample : MonoBehaviour
         
         float moveSpeed = direction.magnitude;
 
-        animator.SetBool(IsRunningHash, moveSpeed > 0.1f);
+        playerAnimation.SetRunning(moveSpeed > 0.1f);
         // Xoay mặt nhân vật theo trái/phải của joystick
         if (variableJoystick.Horizontal > 0.1f)
         {
