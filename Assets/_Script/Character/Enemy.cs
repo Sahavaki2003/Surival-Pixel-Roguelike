@@ -13,7 +13,7 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
     [SerializeField] private Transform Target;
     [SerializeField] private float actionDistance = 2f;
     [SerializeField] private EnemyAnimation enemyAnimation;
-    public static event Action EnemyDie;
+    public static event Action<Enemy> EnemyDie;
     private bool isAttacking;
     private bool isDead;
 
@@ -112,7 +112,7 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
 
     protected override void OnDie()
     {
-        EnemyDie?.Invoke();
+        EnemyDie?.Invoke(this);
         Debug.Log("enemy đã chết");
         enemyAnimation.Die();
         if (isDead)return;

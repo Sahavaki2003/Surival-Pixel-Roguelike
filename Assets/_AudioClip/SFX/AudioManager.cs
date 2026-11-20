@@ -20,7 +20,7 @@ public class AudioManager : MonoBehaviour
         Enemy.EnemyDie -= PlayEnemyDie;
     }
 
-    public void PlayEnemyDie()
+    public void PlayEnemyDie(Enemy enemy)
     {
         AudioSource.PlayClipAtPoint(enemyDie.AudioClips, Camera.main.transform.position, enemyDie.AudioVolume);
     }

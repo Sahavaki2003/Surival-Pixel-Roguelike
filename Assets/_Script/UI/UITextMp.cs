@@ -21,7 +21,7 @@ public class UITextMp : MonoBehaviour
         UpdateScoreText();
     }
 
-    private void ScoreText()
+    private void ScoreText(Enemy deadEnemy)
     {
         score += 20;
         UpdateScoreText();

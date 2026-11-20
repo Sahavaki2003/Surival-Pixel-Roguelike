@@ -10,6 +10,7 @@ public class NavMeshEnemy : MonoBehaviour
     [SerializeField]private NavMeshAgent agent;
     [SerializeField]private float actionDistance = 2f;
     [SerializeField] private EnemyAnimation enemyAnimation;
+    private bool isDead;
     void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
@@ -19,14 +20,20 @@ public class NavMeshEnemy : MonoBehaviour
     }
     void OnEnable()
     {
+        Enemy.EnemyDie += OnEnemyDie;
         GameObject playerObj = GameObject.Find("Player");
         if (playerObj != null)
         {
             Target = playerObj.transform;
         }
     }
+    void OnDisable()
+    {
+        Enemy.EnemyDie -= OnEnemyDie;
+    }
     void Update()
     {
+        if (isDead) return;
         this.GetDistance();
     }
 
@@ -48,5 +55,15 @@ public class NavMeshEnemy : MonoBehaviour
             agent.updatePosition = true;
             agent.SetDestination(Target.position);
         }
+    }
+    private void OnEnemyDie(Enemy deadEnemy)
+    {
+        if (deadEnemy != GetComponent<Enemy>()) return;
+
+        isDead = true;
+        agent.isStopped = true;
+        agent.ResetPath();
+
+        enemyAnimation.SetRunning(false);
     }
 }
