@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 
 public class AutoShooterPlayer : AbsAutoShooter
@@ -7,42 +6,71 @@ public class AutoShooterPlayer : AbsAutoShooter
     [SerializeField] private Transform target;
     [SerializeField] private float fireRatePlayer = 1f;
     [SerializeField] private float bulletSpeedPlayer = 7f;
+    [SerializeField] private float shootDistance = 3f;
 
     void Awake()
     {
-        this.fireRate = fireRatePlayer;
-        this.bulletSpeed = bulletSpeedPlayer;
+        fireRate = fireRatePlayer;
+        bulletSpeed = bulletSpeedPlayer;
     }
+
+    void Update()
+    {
+        IntanceGameobj();
+    }
+
     protected override void OnEnable()
     {
-        this.IntanceGameobj();
         base.OnEnable();
     }
+
     private void IntanceGameobj()
     {
-        GameObject player = GameObject.Find("Enemy");
+        Enemy[] enemies = FindObjectsOfType<Enemy>();
 
-        if (player != null)
+        float closestDistance = Mathf.Infinity;
+        target = null;
+
+        foreach (Enemy enemy in enemies)
         {
-            target = player.transform;
-        }
-        else
-        {
-            Debug.LogWarning("Không tìm thấy GameObject Enemy!");
+            if (enemy == null) continue;
+
+            float distance = Vector2.Distance(
+                transform.position,
+                enemy.transform.position
+            );
+
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                target = enemy.transform;
+            }
         }
     }
+
     protected override GameObject SpawnBullet()
     {
+        // Không có mục tiêu thì không bắn
+        if (target == null) return null;
+
+        // Kiểm tra khoảng cách
+        float distance = Vector2.Distance(
+            transform.position,
+            target.position
+        );
+
+        if (distance > shootDistance) return null;
+
         GameObject bullet = base.SpawnBullet();
 
-        if (bullet == null || target == null)
-            return bullet;
+        if (bullet == null) return null;
 
         Rigidbody2D bulletRb = bullet.GetComponent<Rigidbody2D>();
 
         if (bulletRb != null)
         {
-            Vector2 direction =(target.position - firePoint.position).normalized;
+            Vector2 direction =
+                (target.position - firePoint.position).normalized;
 
             bulletRb.velocity = direction * bulletSpeed;
         }
