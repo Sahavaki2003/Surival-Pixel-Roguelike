@@ -112,10 +112,10 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
 
     protected override void OnDie()
     {
+        if (isDead) return;
         EnemyDie?.Invoke(this);
         Debug.Log("enemy đã chết");
         enemyAnimation.Die();
-        if (isDead)return;
 
         isDead = true;
 
