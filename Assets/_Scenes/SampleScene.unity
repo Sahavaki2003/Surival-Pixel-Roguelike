@@ -305,7 +305,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -19
   m_Sprite: {fileID: 21300000, guid: 10de8324c19eb7d4dbcdf10ec2159d5b, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -1236,7 +1236,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -10
+  m_SortingOrder: -19
   m_Sprite: {fileID: 21300000, guid: 115dbcc53ead6f444bc0f413074a08b5, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -2231,6 +2231,7 @@ MonoBehaviour:
   bulletPrefab: {fileID: 3350920806404617378, guid: 227c8bb6d97edee43a75b49a575e57b7, type: 3}
   FirePoint: {fileID: 762005806}
   bulletSpeed: 7
+  fireEffect: {fileID: 9196625845550487240, guid: 6aaedfddf02878d47aefc22d83780164, type: 3}
 --- !u!1 &777605025
 GameObject:
   m_ObjectHideFlags: 0
@@ -4886,7 +4887,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -19
   m_Sprite: {fileID: 21300000, guid: bb0b644eef68aac419b6e7e6a759fd09, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -5092,7 +5093,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -19
   m_Sprite: {fileID: 21300000, guid: 31babecf93ad9314fb23f011dca002e0, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -6240,7 +6241,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -19
   m_Sprite: {fileID: 21300000, guid: 8b7521d29d2f4084d9762c4d26d9acf1, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0

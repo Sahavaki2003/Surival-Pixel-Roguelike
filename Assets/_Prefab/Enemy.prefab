@@ -238,7 +238,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8987313801719183439
 Transform:
   m_ObjectHideFlags: 0
@@ -294,6 +294,7 @@ MonoBehaviour:
   initialHp: 100
   healthBar: {fileID: 5355497990287072749}
   FirePoint: {fileID: 5114660251581233525}
+  DieEffect: {fileID: 8374307778300076098, guid: baed984775f54e64aa44ed63d94cf83c, type: 3}
   Target: {fileID: 0}
   actionDistance: 5
   enemyAnimation: {fileID: 5323291597372480729}

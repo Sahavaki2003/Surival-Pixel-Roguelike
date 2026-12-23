@@ -10,6 +10,7 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
     [Header("Attack Settings")]
     [SerializeField] private HealthBar healthBar;
     [SerializeField] private GameObject FirePoint;
+    [SerializeField] private GameObject DieEffect;
     [SerializeField] private Transform Target;
     [SerializeField] private float actionDistance = 2f;
     [SerializeField] private EnemyAnimation enemyAnimation;
@@ -129,6 +130,16 @@ public class Enemy : AbsCharacter, IDamageable, ITeamMember
             waveMember.ReportDeath();
         }
 
-        Destroy(gameObject,1f);
+        GameObject EnemyEffect = Instantiate(DieEffect, transform.position, Quaternion.identity);
+
+        // Phát tất cả Particle System kể cả object con
+        ParticleSystem[] particles = EnemyEffect.GetComponentsInChildren<ParticleSystem>();
+
+        foreach (ParticleSystem ps in particles)
+        {
+            ps.Play();
+        }
+
+        Destroy(this.gameObject, 1f);
     }
 }

@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 6949503566178513764}
   - component: {fileID: 9040941362782205440}
   - component: {fileID: 6926696205488664947}
-  - component: {fileID: -8323859977781007265}
+  - component: {fileID: -5003029441743677168}
   m_Layer: 0
   m_Name: BulletEnemy
   m_TagString: Untagged
@@ -196,7 +196,7 @@ CircleCollider2D:
   m_Offset: {x: 0.005717993, y: 0}
   serializedVersion: 2
   m_Radius: 0.23887664
---- !u!114 &-8323859977781007265
+--- !u!114 &-5003029441743677168
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -208,3 +208,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 444c962aae3ea5c409e24032e553ef44, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  destroyTime: 2
